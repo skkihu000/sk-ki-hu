@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: sk-instagram-bot
+    env: python
+    # Ensure all dependencies and system-level requirements are met
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python main.py
+    autoDeploy: true
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_OWNER_ID
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: IS_RENDER
+        value: "true"
+      - key: PYTHONUNBUFFERED
+        value: "1"
